@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인스타 아이디 제작</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Black+Han+Sans&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 가볍고 트렌디한 생활 도구
+   IDEA: 프로필 카드 미리보기 — 고른 아이디가 실제 프로필처럼 보임
+   PICTURE: 입력 즉시 바뀌는 프로필 카드 + 추천 아이디 목록
+   COLOUR and TYPE: 코랄 바탕, 진한 자두색 글씨, 노랑 포인트 / Black Han Sans + Gowun Dodum, 아이디는 Space Grotesk
+   LAYOUT: 제목 → 입력 폼 → 프로필 카드와 추천 목록 */
+:root{color-scheme:light dark;--bg:light-dark(#fff1ec,#21121a);--card:light-dark(#fff,#33202a);--ink:light-dark(#3b0d2a,#ffeef2);--sub:light-dark(#80566a,#d6a9bd);--acc:light-dark(#e8456b,#ff7d98);--yel:#ffcf4a;--line:light-dark(#f6cfd6,#55323f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:900px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+h1{font:400 clamp(34px,6vw,50px)/1.05 "Black Han Sans",sans-serif;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--sub);margin:0 0 22px}
+.box{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:0 10px 30px -16px rgba(140,30,70,.4)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:15px;color:var(--sub);margin-bottom:4px}
+input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);min-height:48px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hint{font-size:13px;color:var(--sub);margin-top:3px}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--acc);color:#fff;cursor:pointer}
+.go{margin-top:16px;width:100%;font-size:18px;min-height:52px}
+</style>
+<section class="band">
+  <h1>인스타 아이디 제작</h1>
+  <p class="lead">이름과 생일, 좋아하는 것을 넣으면 나만의 아이디를 골라 드려요.</p>
+  <form class="box" id="f">
+    <div class="grid">
+      <div><label for="nm">영문 이름·닉네임</label><input id="nm" placeholder="예: minji" autocomplete="off"><div class="hint">영문, 숫자만 쓰여요</div></div>
+      <div><label for="bd">생년월일</label><input id="bd" type="date"><div class="hint">생일 숫자를 아이디에 넣어 드려요</div></div>
+      <div><label for="kw">좋아하는 것 (선택)</label><input id="kw" placeholder="예: cat, soccer" autocomplete="off"><div class="hint">영어 단어 하나</div></div>
+    </div>
+    <button class="go" type="submit">아이디 만들기 ✨</button>
+    <p class="hint" id="err" aria-live="polite"></p>
+  </form>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+@media(max-width:700px){.res{grid-template-columns:minmax(0,1fr)}}
+.prof{background:var(--card);border-radius:22px;padding:24px;text-align:center;position:sticky;top:16px}
+@media(max-width:700px){.prof{position:static}}
+.ava{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font:700 40px "Space Grotesk",sans-serif;color:#fff;background:radial-gradient(circle at 30% 30%,var(--yel),var(--acc) 70%);box-shadow:0 0 0 4px var(--card),0 0 0 7px var(--acc)}
+.pid{font:700 22px "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.stats{display:flex;justify-content:center;gap:22px;margin:12px 0;font-size:14px;color:var(--sub)}
+.stats b{display:block;color:var(--ink);font-size:17px}
+.tag{display:inline-block;background:var(--yel);color:#3b0d2a;border-radius:99px;padding:3px 12px;font-size:14px;margin:3px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 8px 8px 16px;cursor:pointer;border:2px solid transparent}
+li.on{border-color:var(--acc)}
+li span{flex:1;font:500 17px "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+li button{min-height:40px;padding:0 12px;font-size:14px}
+.note{font-size:14px;color:var(--sub);margin-top:14px}
+#out[hidden]{display:none}
+</style>
+<section class="band" id="out" hidden style="padding-top:0">
+  <div class="res">
+    <div class="prof">
+      <div class="ava" id="ava"></div>
+      <div class="pid" id="pid"></div>
+      <div class="stats"><div><b>0</b>게시물</div><div><b>0</b>팔로워</div><div><b>0</b>팔로잉</div></div>
+      <div id="tags"></div>
+    </div>
+    <div>
+      <ul id="list"></ul>
+      <p class="note">눌러서 프로필에 미리 보고, ‘복사’로 가져가세요. 이미 쓰는 사람이 있는지는 앱에서 직접 입력해 봐야 알 수 있어요.</p>
+      <button type="button" id="more" style="margin-top:6px">다른 조합 더 보기 🔄</button>
+      <p class="note" id="msg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getMonth()===+m[2]-1?d:null};
+const clean=s=>(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const zodiac=['monkey','chicken','dog','pig','mouse','ox','tiger','bunny','dragon','snake','horse','sheep'];
+const zodiacKo=['원숭이','닭','개','돼지','쥐','소','호랑이','토끼','용','뱀','말','양'];
+const vibes=['daily','log','zip','film','mood','ing','vibe','diary','pic','moment'];
+const fix=id=>{id=id.replace(/\.{2,}/g,'.').replace(/_{3,}/g,'__').replace(/^[._]+|\.$/g,'');return id.slice(0,30).replace(/\.$/,'')};
+let seed=0,data=null;
+const pick=a=>a[(seed++)%a.length];
+
+function ideas(){
+  const {n,b,k,man}=data;
+  const yy=String(b.getFullYear()).slice(2),mm=pad(b.getMonth()+1),dd=pad(b.getDate());
+  const z=zodiac[b.getFullYear()%12],v=pick(vibes),v2=pick(vibes);
+  const base=[
+    `${n}_${yy}`,`${n}.${mm}${dd}`,`${n}__${yy}${mm}`,`${yy}.${n}`,
+    `${n}.${v}`,`_${n}${dd}`,`${n}_${z}`,`${z}.${n}${yy}`,
+    `its.${n}`,`${n}.${man}`,`${n}${mm}${dd}_`,`not.${n}`,
+    `${n}_${v2}${yy}`,`hey.${n}`,`${n}.archive`,`${mm}${dd}.${n}`
+  ];
+  if(k)base.push(`${n}.${k}`,`${k}_${n}${yy}`,`${n}.loves.${k}`,`${k}.${v}.${n}`,`${n}x${k}`);
+  const out=[...new Set(base.map(fix))].filter(x=>x.length>=3);
+  for(let i=out.length-1;i>0;i--){const j=(seed*7+i*13)%(i+1);[out[i],out[j]]=[out[j],out[i]]}
+  return out.slice(0,10);
+}
+
+function show(id){
+  $('pid').textContent='@'+id;
+  $('ava').textContent=(data.n[0]||'?').toUpperCase();
+  document.querySelectorAll('#list li').forEach(li=>li.classList.toggle('on',li.dataset.id===id));
+}
+
+function render(){
+  const list=ideas();
+  $('list').innerHTML=list.map(id=>`<li data-id="${id}"><span>@${id}</span><button type="button" data-c="${id}">복사</button></li>`).join('');
+  const {b,man}=data;
+  $('tags').innerHTML=`<span class="tag">만 ${man}세</span><span class="tag">${String(b.getFullYear()).slice(2)}년생</span><span class="tag">${zodiacKo[b.getFullYear()%12]}띠</span>`;
+  show(list[0]);
+}
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=clean($('nm').value).slice(0,18),k=clean($('kw').value).slice(0,12),b=parse($('bd').value),t=today();
+  if(!n){$('err').textContent='영문 이름이나 닉네임을 넣어 주세요.';return}
+  if(!b||b>t){$('err').textContent='생년월일을 바르게 골라 주세요.';return}
+  $('err').textContent='';
+  let man=t.getFullYear()-b.getFullYear();
+  const bd=new Date(t.getFullYear(),b.getMonth(),b.getDate());
+  if(t<bd)man--;
+  data={n,b,k,man};seed=0;
+  $('out').hidden=false;render();
+  $('out').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('more').addEventListener('click',()=>{if(data){seed+=5;render()}});
+$('list').addEventListener('click',async e=>{
+  const c=e.target.closest('button[data-c]');
+  if(c){try{await navigator.clipboard.writeText(c.dataset.c);$('msg').textContent=`@${c.dataset.c} 복사했어요!`}catch(err){$('msg').textContent=`복사가 막혔어요. 길게 눌러서 직접 복사해 주세요: ${c.dataset.c}`}return}
+  const li=e.target.closest('li');if(li)show(li.dataset.id);
+});
+$('bd').max=(d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`)(today());
+}
+</script>
+</body>
+</html>
